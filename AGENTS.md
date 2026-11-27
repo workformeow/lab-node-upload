@@ -2,6 +2,8 @@
 
 Rules for AI assistants (and humans) working in this repo. The code is the source of truth: this file states the rules and the _why_ the code can't show, and points at real files for examples. If the two disagree, fix this file in the same change.
 
+> **Current work:** this repo is an image-upload lab built phase by phase. Read [`docs/ROADMAP.md`](docs/ROADMAP.md) first: it holds the status table, the per-phase scope and test cases, and the 2-commit workflow (feat, then tests).
+
 ## 1. Project
 
 REST API starter: **Node.js 26 (ESM) + Express 5 + TypeScript 6**, Zod (env + request validation), Winston (logging). Feature folders, each layered Clean Architecture style. `src/features/todo/` is the reference feature — copy its shape.
