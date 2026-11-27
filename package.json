@@ -1,5 +1,5 @@
 {
-  "name": "node-starter",
+  "name": "lab-node-upload",
   "version": "1.0.0",
   "description": "A modern Node.js Starter with Express, TypeScript, and ESM",
   "type": "module",

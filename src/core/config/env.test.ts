@@ -14,6 +14,8 @@ describe('envSchema', () => {
       LOG_LEVEL: 'info',
       LOG_FILE: false,
       SHUTDOWN_TIMEOUT_MS: 10_000,
+      RUSTFS_ACCESS_KEY: 'access_key',
+      RUSTFS_SECRET_KEY: 'secret_key',
     })
   })
 

@@ -18,6 +18,8 @@ export const envSchema = z.object({
   LOG_LEVEL: z.enum(LOG_LEVELS).default('info'),
   LOG_FILE: z.stringbool().default(false),
   SHUTDOWN_TIMEOUT_MS: z.coerce.number().int().positive().default(10_000),
+  RUSTFS_ACCESS_KEY: z.string().default('access_key'),
+  RUSTFS_SECRET_KEY: z.string().default('secret_key'),
 })
 type Env = z.infer<typeof envSchema>
 

@@ -2,8 +2,8 @@
 services:
   api:
     build: .
-    image: node-starter
-    container_name: node-starter
+    image: lab-node-upload
+    container_name: lab-node-upload
     restart: on-failure:3
     env_file:
       - path: .env
@@ -23,3 +23,20 @@ services:
       timeout: 5s
       retries: 3
       start_period: 10s
+
+  rustfs:
+    image: rustfs/rustfs:1.0.7
+    container_name: lab-rustfs
+    restart: unless-stopped
+    environment:
+      RUSTFS_ACCESS_KEY: '${RUSTFS_ACCESS_KEY:-access_key}'
+      RUSTFS_SECRET_KEY: '${RUSTFS_SECRET_KEY:-secret_key}'
+      RUSTFS_CONSOLE_ENABLE: 'true'
+    ports:
+      - '9000:9000'
+      - '9001:9001'
+    volumes:
+      - rustfs-data:/data
+
+volumes:
+  rustfs-data:
