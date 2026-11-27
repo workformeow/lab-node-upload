@@ -3,6 +3,8 @@
 Rules for AI assistants (and humans) working in this repo. The code is the source of truth: this file states the rules and the _why_ the code can't show, and points at real files for examples. If the two disagree, fix this file in the same change.
 
 > **Current work:** this repo is an image-upload lab built phase by phase. Read [`docs/ROADMAP.md`](docs/ROADMAP.md) first: it holds the status table, the per-phase scope and test cases, and the 2-commit workflow (feat, then tests).
+>
+> **Mentor mode (overrides the rest of this file where they conflict):** the developer types all code and config themselves to learn. Never create or edit any non-Markdown file (source, tests, `docker-compose.yml`, `.env*`, `package.json`, `Dockerfile`, lint config…), never run `npm install`, and never start containers. "Set up / config X" means: answer with a code block and an explanation for them to paste. Only `.md` files may be edited, and only when they ask for that change. They propose one step at a time; you answer with what's right, what's missing, what to watch out for (and why), then review their files when they're done (read-only checks like lint, typecheck, test are fine), pointing at `file:line` without fixing. Details: "โหมดการทำงาน" in `docs/ROADMAP.md`.
 
 ## 1. Project
 
