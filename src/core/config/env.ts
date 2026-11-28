@@ -11,15 +11,15 @@ const splitComma = (value: string): string[] =>
     .filter(Boolean)
 
 export const envSchema = z.object({
+  NODE_ENV: z.enum(AppEnv),
   PORT: z.coerce.number().int().positive().max(65535).default(3000),
-  NODE_ENV: z.enum(AppEnv).default(AppEnv.DEVELOPMENT),
   BASE_URL: z.string().default('http://localhost:3000'),
   CORS_ORIGINS: z.string().default('').transform(splitComma),
   LOG_LEVEL: z.enum(LOG_LEVELS).default('info'),
   LOG_FILE: z.stringbool().default(false),
   SHUTDOWN_TIMEOUT_MS: z.coerce.number().int().positive().default(10_000),
-  RUSTFS_ACCESS_KEY: z.string().default('access_key'),
-  RUSTFS_SECRET_KEY: z.string().default('secret_key'),
+  RUSTFS_ACCESS_KEY: z.string(),
+  RUSTFS_SECRET_KEY: z.string(),
 })
 type Env = z.infer<typeof envSchema>
 
